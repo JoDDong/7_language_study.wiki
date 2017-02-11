@@ -229,4 +229,49 @@ irb(main):006:1> end
 		 - 오리 타이핑을 사용해 불필요한 코드를 이용하지 않아도 이와 같은 철학을 따르기가 매우 쉽다.
 			 - 어떤 객체가 push, pop 메서드를 가지고 있으면, 우린 객체의 자료형과 관계없이 이걸 스택으로 취급할 수 있다. 이 메서드가 없으면 스택이 아니다.
 			 
-			 
+
+##### 1일차 문제
+- "Hello, world"문자열을 출력하라.
+```
+irb(main):014:0> puts 'hello, world'
+hello, world
+```
+- "Hello, Ruby"라는 문자열에서 "Ruby"라는 단어의 인덱스를 찾아보라.
+```
+irb(main):015:0> "Hello, Ruby".index('Ruby')
+=> 7
+```
+- 당신 자신의 이름을 열 번 출력해라.
+```
+irb(main):017:0> while x < 10
+irb(main):018:1> x = x + 1
+irb(main):019:1> puts 'Lim SuJeong'
+irb(main):020:1> end
+Lim SuJeong
+Lim SuJeong
+Lim SuJeong
+Lim SuJeong
+Lim SuJeong
+Lim SuJeong
+Lim SuJeong
+Lim SuJeong
+Lim SuJeong
+Lim SuJeong
+```
+- 1부터 10까지의 숫자를 대상으로 "This is sentence number 1"이라는 문자열을 출력하라.
+```
+irb(main):022:0> number = (1..10).to_a
+=> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+irb(main):024:0> number.each {|num| puts "This is sentence number #{num}."}
+This is sentence number 1.
+This is sentence number 2.
+This is sentence number 3.
+This is sentence number 4.
+This is sentence number 5.
+This is sentence number 6.
+This is sentence number 7.
+This is sentence number 8.
+This is sentence number 9.
+This is sentence number 10.
+=> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+```
