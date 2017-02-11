@@ -134,3 +134,99 @@ irb(main):006:0> puts ' This appears to be true.' if nil
 ```
 
 - nil과 false를 제외한 다른 모든 것은 true로 평가된다.
+- 논리적 연산자의 경우, 소수의 예외를 제외하면 다른 언어와 비슷하다.
+- and (&&)은 논리적으로 and를 의미한다.
+- or(||)은 논리적으로 or이다.
+- 논리 연산자의 경우 인터프리터는 계산 결과가 명확하게 결정될 때까지만 계산을 수행한다. 표현 전체를 계산하고 싶으면, & 혹은 | 연산자를 사용해라.
+```
+irb(main):001:0> true and false
+=> false
+irb(main):002:0> true or false=> true
+SyntaxError: (irb):2: syntax error, unexpected tASSOC, expecting $end
+true or false=> true
+               ^
+        from /usr/bin/irb:12:in `<main>'
+irb(main):003:0> false && false
+=> false
+irb(main):004:0> true && this_will_cause_an_error
+NameError: undefined local variable or method `this_will_cause_an_error' for main:Object
+        from (irb):4
+        from /usr/bin/irb:12:in `<main>'
+irb(main):005:0> false && this_will_not+cause+anerror
+=> false
+irb(main):006:0> true or this_will_not_cause_an_error
+=> true
+irb(main):007:0> true | this_will_cause_an_error
+NameError: undefined local variable or method `this_will_cause_an_error' for main:Object
+        from (irb):7
+        from /usr/bin/irb:12:in `<main>'
+irb(main):008:0> true | false
+=> true
+```
+
+- 실제 프로그래밍에서는 결과가 나오면 테스트를 중단하는 단축평가(short-circuit) 연산자 (&&나 ||)를 사용해라.
+
+### 오리 타이핑 (duck typing)
+>- 강한 타이핑을 사용하는 언어는 특정한 연산이 일어날 때, 그러한 연산이 어떤 오류를 만들어내기 전에 자료형을 검사한다.
+>이러한 검사는 인터프리터, 컴파일러, 혹은 실행 ㅣ간에 일어날 수 있다.
+```
+irb(main):001:0> 4 + 'four'
+TypeError: String can't be coerced into Fixnum
+        from (irb):1:in `+'
+        from (irb):1
+        from /usr/bin/irb:12:in `<main>'
+irb(main):002:0> 4.class
+=> Fixnum
+irb(main):003:0> (4.0).class
+=> Float
+irb(main):004:0> 4 + 4.0
+=> 8.0
+```
+- 루비는 강한 타이핑을 사용한다. 
+ -> 자료형이 서로 충돌을 일으키면 에러가 발생한다는 뜻.
+ -> 형 검사를 컴파일이 아니라 실행 시간에 수행한다.
+ -- 함수를 일반적인 경우보다 미리 정의할때는?
+
+```
+irb(main):001:0> def add_them_up
+irb(main):002:1> 4 + 'four'
+irb(main):003:1> end
+=> nil
+irb(main):004:0> add_them_up
+TypeError: String can't be coerced into Fixnum
+        from (irb):2:in `+'
+        from (irb):2:in `add_them_up'
+        from (irb):4
+        from /usr/bin/irb:12:in `<main>'
+```
+
+- 코드를 실제로 실행하기 전까지는 형 검사를 수행하지 않는다 -> 동적 타이핑
+- 정적 타이핑을 사용하는 경우,  컴파일러나 여러 도구가 에러를 잡아낼 수 있다.
+- 동적 타이핑 시스템에서는 그런 도움을 받을 수 없다.
+- But, 잠재적인 장점도 가지고 있다.
+	- 1. 클래스가 서로 동일한 방식으로 행동하기 위해서 똑가은 부모로부터 상속할 필요가 없다.
+```
+irb(main):001:0> i = 0
+=> 0
+irb(main):002:0> a = ['100', 100.0]
+=> ["100", 100.0]
+irb(main):003:0> while i < 2
+irb(main):004:1> puts a[i].to_i
+irb(main):005:1> i = i + 1
+irb(main):006:1> end
+100
+100
+=> nil
+```
+	
+ - 오리 타이핑
+	 - 배열의 첫 번째 요소는 String이고, 두 번째는 Float이다.
+	 - 동일 코드가 두 요소를 to_i라는 메서드를 통해 정수로 바꾼다.
+		 - 실제로 주어진 자료형이 무엇인지 신경 쓰지 않는다.
+		 - 그게 오리처럼 걷고, 꽥꽥거리면 오리다.
+	 - 오리 타이핑은 깔끔한 객체지향 설계에서 중요함
+		 - 객체지향의 설계 철학은 구체적인 구현이 아니라 인터페이스를 대상으로 코드를 작성해야 하는것.
+		 - 오리 타이핑을 사용해 불필요한 코드를 이용하지 않아도 이와 같은 철학을 따르기가 매우 쉽다.
+			 - 어떤 객체가 push, pop 메서드를 가지고 있으면, 우린 객체의 자료형과 관계없이 이걸 스택으로 취급할 수 있다. 이 메서드가 없으면 스택이 아니다.
+			 
+			 
