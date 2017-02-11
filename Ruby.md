@@ -81,3 +81,56 @@ irb(main):012:0> puts 'This appears to be true.' if not true
 irb(main):013:0> puts 'This appears to be true.' if !true
 => nil
 ```
+
+- not 과 !등이 있지만, unless 를 통해 똑같은 내용을 좀더 잘 표현할 수 있다.
+- while과 until도 비슷하다
+
+```
+irb(main):001:0> x = 0
+=> 0
+irb(main):002:0> x = x + 1 while x < 10
+=> nil
+irb(main):003:0> x
+=> 10
+irb(main):004:0> x = x - 1 until x == 1
+=> nil
+irb(main):005:0> x
+=> 1
+irb(main):006:0> while x < 10
+irb(main):007:1> x = x + 1
+irb(main):008:1> puts x
+irb(main):009:1> end
+2
+3
+4
+5
+6
+7
+8
+9
+10
+=> nil
+```
+
+- true와 false 대신 값을 사용하는 것도 가능하다.
+```
+irb(main):001:0> puts 'This appears to be true.' if 1
+This appears to be true.
+=> nil
+irb(main):002:0> puts ' This appears to be true.' if 'random string'
+(irb):2: warning: string literal in condition
+ This appears to be true.
+=> nil
+irb(main):003:0> puts ' This appears to be true.' if true
+ This appears to be true.
+=> nil
+irb(main):004:0> puts ' This appears to be true.' if false
+=> nil
+irb(main):005:0> puts ' This appears to be true.' if f=nil
+(irb):5: warning: found = in conditional, should be ==
+=> nil
+irb(main):006:0> puts ' This appears to be true.' if nil
+=> nil
+```
+
+- nil과 false를 제외한 다른 모든 것은 true로 평가된다.
